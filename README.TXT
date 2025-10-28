@@ -24,3 +24,21 @@ project, and how to fix them.
 
 The project 'zuul-better' contains a version of this project with better
 designed class structure. It includes the fixes discussed in the book.
+
+Lab I:
+1. It's a text-based game where you input valid words to perform an action. It only accepts 
+"go (cardinal direction)" commands. Inputting that command moves the character to a room. 
+There are 4 rooms; the lecture theater the computing lab, the computing admin office, and 
+the campus hub.
+
+2.
+Game: It sets the game's foundation and uses other class' code
+Command: It sets the command system
+Room: It sets the rooms and directions
+CommandWords: It verifies the user's input validity
+Parser: It sets up the user input system
+
+3. x
+4. x
+
+5. 
