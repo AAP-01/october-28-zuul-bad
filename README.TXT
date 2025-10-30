@@ -41,4 +41,74 @@ Parser: It sets up the user input system
 3. x
 4. x
 
-5. 
+5.
+    private void printLocationInfo()
+    {
+        System.out.println("You are " + currentRoom.getDescription());
+        System.out.print("Exits: ");
+        if(currentRoom.northExit != null) {
+            System.out.print("north ");
+        }
+        if(currentRoom.eastExit != null) {
+            System.out.print("east ");
+        }
+        if(currentRoom.southExit != null) {
+            System.out.print("south ");
+        }
+        if(currentRoom.westExit != null) {
+            System.out.print("west ");
+        }
+        System.out.println();
+    }
+    
+I just copied this code from printWelcome() to this method and deleted the one in the former. 
+In goRoom(), I deleted the duplicate code and replaced it with a call for this method.
+
+6.
+    public Room getExit(String direction)
+    {
+        if(direction.equals("north"))
+        {
+            return northExit;
+        }
+        if(direction.equals("east"))
+        {
+            return northExit;
+        }
+        if(direction.equals("south"))
+        {
+            return northExit;
+        }
+        if(direction.equals("west"))
+        {
+            return northExit;
+        }
+        return null;
+    }
+    
+This is the new method added in Room. This just checks what way the user is taking.
+
+    private void goRoom(Command command) 
+    {
+        if(!command.hasSecondWord()) {
+            // if there is no second word, we don't know where to go...
+            System.out.println("Go where?");
+            return;
+        }
+
+        String direction = command.getSecondWord();
+
+        // Try to leave current room.
+        Room nextRoom = currentRoom.getExit(direction);
+        
+        if (nextRoom == null) {
+            System.out.println("There is no door!");
+        }
+        else {
+            currentRoom = nextRoom;
+            printLocationInfo(command);
+        }
+    }
+    
+I've replaced all the if statements with Room nextRoom = currentRoom.getExit(direction);. 
+However, I don't know if works due to an error in play() I can't seem to fix.

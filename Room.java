@@ -14,11 +14,11 @@
  */
 public class Room 
 {
-    public String description;
-    public Room northExit;
-    public Room southExit;
-    public Room eastExit;
-    public Room westExit;
+    private String description;
+    private Room northExit;
+    private Room southExit;
+    private Room eastExit;
+    private Room westExit;
 
     /**
      * Create a room described "description". Initially, it has no exits. 
@@ -53,12 +53,42 @@ public class Room
             westExit = west;
         }
     }
-
+    
+    public Room getExit(String direction)
+    {
+        if(direction.equals("north"))
+        {
+            return northExit;
+        }
+        if(direction.equals("east"))
+        {
+            return northExit;
+        }
+        if(direction.equals("south"))
+        {
+            return northExit;
+        }
+        if(direction.equals("west"))
+        {
+            return northExit;
+        }
+        return null;
+    }
+    
     /**
      * @return The description of the room.
      */
     public String getDescription()
     {
         return description;
+    }
+    
+    /** * Return a description of the room’s exits,
+     * for example, "Exits: north west".
+     * @return A description of the available exits.
+     */
+    public String getExitString()
+    {
+        return "placeholder";
     }
 }
